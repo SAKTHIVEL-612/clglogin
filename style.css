@@ -1,0 +1,239 @@
+:root {
+    --primary-color: #8b1e2f;
+    --secondary-color: #c93b3b;
+    --accent-color: #f4d7a7;
+    --glass-bg: rgba(255, 255, 255, 0.2);
+    --glass-border: rgba(255, 255, 255, 0.4);
+    --glass-shadow: rgba(88, 26, 31, 0.12);
+    --text-color: #1d1d1f;
+    --muted-text: #5a5a5f;
+    --input-bg: rgba(255, 255, 255, 0.42);
+    --input-border: rgba(255, 255, 255, 0.7);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(135deg, #f8f3ee 0%, #f4efe9 22%, #f7eadc 52%, #f5e7e2 100%);
+    position: relative;
+}
+
+.background {
+    position: absolute;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 0;
+    overflow: hidden;
+    background: radial-gradient(circle at top left, rgba(139, 30, 47, 0.18), transparent 35%),
+                radial-gradient(circle at top right, rgba(244, 215, 167, 0.45), transparent 28%),
+                radial-gradient(circle at bottom center, rgba(201, 59, 59, 0.12), transparent 30%);
+}
+
+.shape {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(72px);
+    opacity: 0.75;
+    animation: float 12s ease-in-out infinite alternate;
+}
+
+.shape:nth-child(1) {
+    width: 420px;
+    height: 420px;
+    background: linear-gradient(135deg, rgba(139, 30, 47, 0.55), rgba(244, 215, 167, 0.35));
+    top: -110px;
+    left: -80px;
+}
+
+.shape:nth-child(2) {
+    width: 360px;
+    height: 360px;
+    background: linear-gradient(135deg, rgba(251, 210, 174, 0.7), rgba(255, 255, 255, 0.15));
+    bottom: -70px;
+    right: -70px;
+    animation-delay: -4s;
+}
+
+.shape:nth-child(3) {
+    width: 260px;
+    height: 260px;
+    background: linear-gradient(135deg, rgba(201, 59, 59, 0.35), rgba(255, 255, 255, 0.15));
+    bottom: 18%;
+    left: 18%;
+    animation-delay: -7s;
+}
+
+@keyframes float {
+    0% {
+        transform: translateY(0) scale(1);
+    }
+    100% {
+        transform: translateY(-28px) scale(1.08);
+    }
+}
+
+.container {
+    width: 420px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--glass-border);
+    box-shadow: 0 18px 50px var(--glass-shadow), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+    border-radius: 30px;
+    padding: 42px 36px 36px;
+    z-index: 1;
+    position: relative;
+    transform: translateY(0);
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.container:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 22px 60px rgba(90, 40, 20, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.logo-container {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 18px;
+}
+
+.logo {
+    width: 108px;
+    height: auto;
+    filter: drop-shadow(0 8px 12px rgba(68, 16, 16, 0.1));
+    transition: transform 0.3s ease;
+}
+
+.logo:hover {
+    transform: scale(1.04);
+}
+
+form h3 {
+    font-size: 2.05rem;
+    font-weight: 700;
+    text-align: center;
+    color: var(--text-color);
+    margin-bottom: 28px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.input-group {
+    margin-bottom: 22px;
+    position: relative;
+}
+
+label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--muted-text);
+    margin-bottom: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+}
+
+input {
+    width: 100%;
+    height: 54px;
+    background: var(--input-bg);
+    border: 1px solid var(--input-border);
+    border-radius: 14px;
+    padding: 0 18px;
+    font-size: 15px;
+    color: var(--text-color);
+    outline: none;
+    transition: all 0.25s ease;
+    box-shadow: inset 0 2px 8px rgba(255, 255, 255, 0.06);
+}
+
+input::placeholder {
+    color: rgba(79, 79, 82, 0.7);
+}
+
+input:focus {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(139, 30, 47, 0.5);
+    box-shadow: 0 0 0 3px rgba(139, 30, 47, 0.08), inset 0 2px 8px rgba(255, 255, 255, 0.08);
+}
+
+button {
+    margin-top: 18px;
+    width: 100%;
+    height: 54px;
+    background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+    color: #fff;
+    font-size: 16px;
+    font-weight: 700;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    box-shadow: 0 12px 25px rgba(139, 30, 47, 0.28);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(120deg, transparent 28%, rgba(255, 255, 255, 0.32) 50%, transparent 72%);
+    transform: translateX(-110%);
+    transition: transform 0.6s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.04);
+    box-shadow: 0 16px 30px rgba(139, 30, 47, 0.35);
+}
+
+button:hover::before {
+    transform: translateX(110%);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.signup-link {
+    text-align: center;
+    margin-top: 28px;
+    color: var(--muted-text);
+    font-size: 14px;
+}
+
+.signup-link a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.signup-link a:hover {
+    color: var(--secondary-color);
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 90%;
+        padding: 36px 20px 28px;
+    }
+
+    form h3 {
+        font-size: 1.7rem;
+    }
+}
